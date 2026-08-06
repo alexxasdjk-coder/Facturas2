@@ -1,0 +1,113 @@
+<div class="detail-container">
+  
+  <!-- Botón de retorno agregado -->
+  <div class="actions-header" style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+      <button type="button" class="btn-add" (click)="goBack()">← Regresar a la Lista</button>
+
+  </div>
+
+  @if (!idPedido()) {
+    <div class="empty-state">
+      <p>Selecciona un pedido del listado histórico para inspeccionar sus partidas y datos fiscales.</p>
+    </div>
+  } @else if (isLoading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Consultando base de datos multinivel...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="error-banner">
+      <p>⚠️ {{ errorMessage() }}</p>
+    </div>
+  } @else if (pedido()) {
+    
+    <div class="invoice-header">
+      <div class="meta-title">
+        <h2>Orden de Compra</h2>
+        <span class="badge-folio">{{ pedido().folio_pedido }}</span>
+      </div>
+      <div class="meta-date">
+        <p><strong>ID Transacción:</strong> #{{ pedido().id_pedido }}</p>
+        <p><strong>Fecha Emisión:</strong> {{ pedido().fecha_pedido | date: 'dd/MM/yyyy hh:mm a' }}</p>
+      </div>
+    </div>
+
+    <div class="invoice-grid">
+      <div class="info-card">
+        <h3>Información del Cliente</h3>
+        @if (pedido().clientes?.personas) {
+          <p><strong>Nombre completo:</strong> 
+            {{ pedido().clientes.personas.nombres }} 
+            {{ pedido().clientes.personas.apellido_paterno }} 
+            {{ pedido().clientes.personas.apellido_materno }}
+          </p>
+          <p><strong>Código Interno:</strong> {{ pedido().clientes.codigo_interno }}</p>
+          <p><strong>Contacto:</strong> {{ pedido().clientes.personas.correo }}</p>
+        } @else {
+          <p class="text-muted">Sin asociación personal directa.</p>
+        }
+      </div>
+
+      <div class="info-card">
+        <h3>Datos de Facturación (CFDI)</h3>
+        @if (pedido().clientes?.datos_fiscales) {
+          <p><strong>Registro RFC:</strong> <span class="text-rfc">{{ pedido().clientes.datos_fiscales.rfc }}</span></p>
+          <p class="text-hint">Datos listos para vinculación con timbrado SAT.</p>
+        } @else {
+          <p class="text-warn">⚠️ Este cliente no cuenta con Datos Fiscales asignados.</p>
+        }
+      </div>
+    </div>
+
+    <div class="items-section">
+      <h3>Partidas y Conceptos de la Orden</h3>
+      <div class="table-responsive">
+        <table class="detail-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Producto / Servicio</th>
+              <th class="text-right">Precio Unitario</th>
+              <th class="text-center">Cantidad</th>
+              <th class="text-right">Importe</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of pedido().detalles_pedidos; track item.id_detalle_pedido) {
+              <tr>
+                <td class="font-mono">{{ item.productos?.sku || 'N/A' }}</td>
+                <td><strong>{{ item.productos?.nombre || 'Producto no encontrado' }}</strong></td>
+                <td class="text-right">${{ (item.productos?.precio_base || 0) | number: '1.2-2' }}</td>
+                <td class="text-center">{{ item.cantidad }}</td>
+                <td class="text-right font-semibold">
+                  ${{ ((item.productos?.precio_base || 0) * item.cantidad) | number: '1.2-2' }}
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="empty-table">Este pedido no contiene ninguna partida registrada.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="invoice-summary">
+        <div class="summary-row total">
+          <span>Gran Total Neto:</span>
+          <strong>${{ calcularTotal() | number: '1.2-2' }} MXN</strong>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="actions-header2" style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+  <button type="button" class="btn-submit" (click)="imprimirDetalle()">🖨️ Imprimir PDF</button>
+</div>
+
+
+
+
+  }
+</div>

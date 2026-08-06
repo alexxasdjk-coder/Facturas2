@@ -1,0 +1,132 @@
+<div class="form-container">
+  <!-- Navegación de pestañas -->
+  <nav class="tabs-header">
+    <button type="button" class="tab-btn" 
+            [class.active]="currentView() === 'registro'" 
+            (click)="onNavigate('registro')">Registrar</button>
+    <button type="button" class="tab-btn" 
+            [class.active]="currentView() === 'lista'" 
+            (click)="onNavigate('lista')">Lista</button>
+    <!-- <button type="button" class="tab-btn" 
+            [class.active]="currentView() === 'detalle'" 
+            (click)="onNavigate('detalle')">Detalle</button> -->
+  </nav>
+
+  @switch (currentView()) {
+    @case ('registro') {
+      <!-- TU CÓDIGO ORIGINAL SIN QUITAR NADA -->
+      <div class="form-card">
+        <div class="form-header">
+          <h2>Registrar Nuevo Pedido</h2>
+          <p>Completa la información de cabecera y añade los productos correspondientes.</p>
+        </div>
+
+        @if (message()) {
+          <div class="alert-message" [ngClass]="message()?.type">
+            {{ message()?.text }}
+          </div>
+        }
+
+        @if (isLoading()) {
+          <div class="loading-state">
+            <p>Cargando información de clientes y productos...</p>
+          </div>
+        } @else {
+          <form [formGroup]="pedidoForm" (ngSubmit)="guardarPedido()" class="app-form">
+            
+            <div class="form-section grid-3">
+              <div class="form-control">
+                <label for="id_cliente">Cliente</label>
+                <select id="id_cliente" formControlName="id_cliente">
+                  <option value="" disabled selected>-- Selecciona un cliente --</option>
+                  @for (c of clientes(); track c.id_cliente) {
+                    <option [value]="c.id_cliente">
+                      {{ c.personas?.nombres }} {{ c.personas?.apellido_paterno }} ({{ c.codigo_interno }})
+                    </option>
+                  }
+                </select>
+                @if (pedidoForm.get('id_cliente')?.touched && pedidoForm.get('id_cliente')?.invalid) {
+                  <span class="validation-error">* El cliente es requerido.</span>
+                }
+              </div>
+
+              <div class="form-control">
+                <label for="folio_pedido">Folio del Pedido</label>
+                <input type="text" id="folio_pedido" formControlName="folio_pedido" placeholder="Ej: PED-2026-001">
+                @if (pedidoForm.get('folio_pedido')?.touched && pedidoForm.get('folio_pedido')?.invalid) {
+                  <span class="validation-error">* Folio inválido o vacío.</span>
+                }
+              </div>
+
+              <div class="form-control">
+                <label for="fecha_pedido">Fecha y Hora</label>
+                <input type="datetime-local" id="fecha_pedido" formControlName="fecha_pedido">
+              </div>
+            </div>
+
+            <div class="form-section-details">
+              <h3>Partidas del Pedido</h3>
+              
+              <div formArrayName="detalles" class="rows-container">
+                @for (fila of detalles.controls; track $index) {
+                  <div [formGroupName]="$index" class="detail-row">
+                    <span class="row-number">#{{ $index + 1 }}</span>
+
+                    <div class="form-control flex-grow">
+                      <label *ngIf="$first">Producto / Servicio</label>
+                      <select formControlName="id_producto">
+                        <option value="" disabled selected>-- Elige un artículo --</option>
+                        @for (p of productos(); track p.id_producto) {
+                          <option [value]="p.id_producto">
+                            {{ p.nombre }} [{{ p.sku }}] — ${{ p.precio_base }}
+                          </option>
+                        }
+                      </select>
+                    </div>
+
+                    <div class="form-control width-qty">
+                      <label *ngIf="$first">Cantidad</label>
+                      <input type="number" formControlName="cantidad" min="1">
+                    </div>
+
+                    <div class="action-container">
+                      <button 
+                        type="button" 
+                        class="btn-delete" 
+                        (click)="removerFilaProducto($index)" 
+                        [disabled]="detalles.length === 1"
+                        title="Eliminar fila">
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <button type="button" class="btn-add" (click)="agregarFilaProducto()">
+                ➕ Agregar Producto
+              </button>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-submit" [disabled]="pedidoForm.invalid || isSaving()">
+                @if (isSaving()) { Procesando Transacción... } @else { Guardar e Insertar Pedido }
+              </button>
+            </div>
+          </form>
+        }
+      </div>
+    }
+
+    @case ('lista') {
+      <app-pedido-list (selectPedido)="onNavigateToDetail($event)" />
+    }
+
+   @case ('detalle') {
+  <!-- Pasamos el id convertido a number si es necesario -->
+  <app-pedido-detail 
+    [idPedido]="+selectedPedidoId()!" 
+    (backToPage)="onNavigate($event)" />
+}
+  }
+</div>

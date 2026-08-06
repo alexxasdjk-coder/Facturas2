@@ -1,0 +1,44 @@
+<div class="list-container">
+  <header class="list-header">
+    <h2>Listado de Clientes</h2>
+    <p>Gestiona y visualiza la información de tus clientes registrados.</p>
+  </header>
+
+  @if (isLoading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Cargando clientes...</p>
+    </div>
+  } @else {
+    <div class="table-responsive">
+      <table class="client-table">
+        <thead>
+          <tr>
+            <th>Nombre Completo</th>
+            <th>Correo</th>
+            <th>RFC</th>
+            <th class="actions-col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cliente of clientes(); track cliente.id_cliente) {
+            <tr>
+              <td>{{ cliente.nombres }} {{ cliente.apellido_paterno }}</td>
+              <td>{{ cliente.correo }}</td>
+              <td>{{ cliente.rfc }}</td>
+              <td class="actions-col">
+                <button class="btn-detail" (click)="verDetalles(cliente.id_cliente)">
+                  Ver Detalle
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty-msg">No hay clientes registrados.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

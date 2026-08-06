@@ -1,0 +1,74 @@
+<div class="list-container">
+  <div class="list-header">
+    <div class="header-info">
+      <h2>Historial de Pedidos</h2>
+      <p>Visualiza y administra las órdenes de compra registradas en el sistema.</p>
+    </div>
+    <button class="btn-refresh" (click)="cargarPedidos()" [disabled]="isLoading()" title="Actualizar tabla">
+      🔄 Actualizar
+    </button>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="error-banner">
+      <p>⚠️ {{ errorMessage() }}</p>
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="loading-wrapper">
+      <div class="spinner"></div>
+      <p>Consultando base de datos de pedidos...</p>
+    </div>
+  } @else {
+    <div class="table-responsive">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Folio Interno</th>
+            <th>Cliente Asignado</th>
+            <th>Fecha de Registro</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (pedido of listaPedidos(); track pedido.id_pedido) {
+            <tr>
+              <td class="font-bold font-muted">{{ pedido.id_pedido }}</td>
+              <td>
+                <span class="badge-folio">{{ pedido.folio_pedido }}</span>
+              </td>
+              <td>
+                @if (pedido.clientes?.personas) {
+                  {{ pedido.clientes.personas.nombres }} {{ pedido.clientes.personas.apellido_paterno }}
+                } @else {
+                  <span class="text-error">Sin información de cliente</span>
+                }
+              </td>
+              <td>
+                {{ pedido.fecha_pedido | date: 'dd/MM/yyyy hh:mm a' }}
+              </td>
+              <td class="text-center">
+                <!-- CORRECCIÓN: Se cambió verDetalle por verDetalles -->
+                <button class="btn-action-view" (click)="verDetalles(pedido.id_pedido)">
+                  🔎 Ver Detalle
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty-row">
+                <p>No se encontraron registros de pedidos en este momento.</p>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <p>Total de registros: <strong>{{ listaPedidos().length }}</strong></p>
+    </div>
+  }
+</div>

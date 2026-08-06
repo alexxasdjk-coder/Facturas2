@@ -1,0 +1,202 @@
+<div class="dashboard-module-container">
+  
+  <!-- SI HAY UNA FACTURA SELECCIONADA, MOSTRAMOS LA VISTA DE DETALLE -->
+  @if (facturaSeleccionada()) {
+    <div class="preview-container">
+      <div class="invoice-header">
+        <div class="meta-title">
+          <h2>Previsualización de Factura</h2>
+          <span class="badge-folio">{{ facturaSeleccionada().pedidos?.folio_pedido || facturaSeleccionada().folio_pedido }}</span>
+        </div>
+      </div>
+
+      <!-- Grid de tarjetas de información -->
+      <div class="invoice-grid">
+        <div class="info-card">
+          <h3>Información del Cliente</h3>
+          <p><strong>Nombre:</strong> {{ facturaSeleccionada().pedidos?.clientes?.personas?.nombres }} {{ facturaSeleccionada().pedidos?.clientes?.personas?.apellido_paterno }}</p>
+          <p><strong>Correo:</strong> {{ facturaSeleccionada().pedidos?.clientes?.personas?.correo || 'No registrado' }}</p>
+        </div>
+        <div class="info-card">
+          <h3>Datos de Facturación (CFDI)</h3>
+          <p><strong>Registro RFC:</strong> <span class="text-rfc">{{ facturaSeleccionada().pedidos?.clientes?.datos_fiscales?.rfc || 'No registrado' }}</span></p>
+          <p><strong>Estatus SAT:</strong> {{ facturaSeleccionada().estatus_sat }}</p>
+        </div>
+      </div>
+
+      <!-- Sección de tabla -->
+      <div class="items-section">
+        <h3>Partidas y Conceptos</h3>
+        <table class="preview-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th class="text-center">Cant.</th>
+              <th class="text-right">Precio</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of (isArray(facturaSeleccionada().pedidos?.detalles_pedidos) ? facturaSeleccionada().pedidos?.detalles_pedidos : [facturaSeleccionada().pedidos?.detalles_pedidos]); track item.id_detalle_pedido || $index) {
+              <tr>
+                <td>{{ item.productos?.nombre || 'Producto' }}</td>
+                <td class="text-center">{{ item.cantidad }}</td>
+                <td class="text-right">${{ (item.productos?.precio_base || 0) | number:'1.2-2' }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="3" class="empty-table">No hay productos en este pedido.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Botonera -->
+      <div class="preview-actions">
+        <button class="btn-cancel" (click)="cerrarDetalle()">Regresar al Dashboard</button>
+      </div>
+    </div>
+
+  } @else {
+    
+    <!-- VISTA NORMAL DEL DASHBOARD (Cabecera, KPIs, Gráficas y Tabla) -->
+    <header class="module-header">
+      <div class="titles">
+        <h1>Panel General de Facturación</h1>
+        <p>Centro de control y auditoría dinámica de registros fiscales.</p>
+      </div>
+      <div class="actions">
+        <a routerLink="/facturacion" class="btn-action">
+          + Emitir Factura
+        </a>
+        <button class="btn-secondary" (click)="cargarDatosDashboard()">
+          Sincronizar
+        </button>
+      </div>
+    </header>
+
+    <!-- Mensaje de Error Dinámico -->
+    @if (errorMsg()) {
+      <div class="alert-error">{{ errorMsg() }}</div>
+    }
+
+    <!-- Tarjetas de Métricas Dinámicas (KPIs) -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-content">
+          <span class="kpi-label">Histórico Total</span>
+          <h2 class="kpi-number">{{ totalRegistros() }}</h2>
+        </div>
+        <div class="kpi-icon bg-blue">Carpeta</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-content">
+          <span class="kpi-label">Timbradas Exitosas</span>
+          <h2 class="kpi-number">{{ totalTimbradas() }}</h2>
+        </div>
+        <div class="kpi-icon bg-green">Éxito</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-content">
+          <span class="kpi-label">Pendientes / En Cola</span>
+          <h2 class="kpi-number">{{ totalPendientes() }}</h2>
+        </div>
+        <div class="kpi-icon bg-yellow">Espera</div>
+      </div>
+    </section>
+
+    <!-- Sección de Gráficas Estadísticas (Chart.js) -->
+    <section class="charts-grid">
+      <div class="chart-card">
+        <h3>Distribución de Estatus Fiscal</h3>
+        <div class="chart-container" style="position: relative; height: 250px; width: 100%; display: flex; justify-content: center; align-items: center;">
+          @if (!cargando()) {
+            <canvas baseChart
+              [data]="pieChartData()"
+              [type]="pieChartType"
+              [options]="pieChartOptions">
+            </canvas>
+          } @else {
+            <p class="chart-placeholder">Cargando gráfica...</p>
+          }
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Volumen por Estatus Fiscal</h3>
+        <div class="chart-container" style="position: relative; height: 250px; width: 100%; display: flex; justify-content: center; align-items: center;">
+          @if (!cargando()) {
+            <canvas baseChart
+              [data]="barChartData()"
+              [type]="barChartType"
+              [options]="barChartOptions">
+            </canvas>
+          } @else {
+            <p class="chart-placeholder">Cargando gráfica...</p>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla Dinámica de Registros (Límite 15 elementos) -->
+    <section class="master-table-section">
+      <div class="table-header-bar">
+        <h3>Últimos Registros del Sistema</h3>
+        <span class="record-count">Mostrando hasta 15 elementos recientes</span>
+      </div>
+
+      @if (cargando()) {
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Actualizando registros...</p>
+        </div>
+      } @else {
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Factura</th>
+                <th>Folio Pedido</th>
+                <th>Fecha Pedido</th>
+                <th>UUID del SAT</th>
+                <th>Estatus Fiscal</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of facturas().slice(0, 15); track item.id_facturacion) {
+                <tr>
+                  <td><strong>#{{ item.id_facturacion }}</strong></td>
+                  <td>{{ item.pedidos?.folio_pedido || 'N/A' }}</td>
+                  <td>{{ item.pedidos?.fecha_pedido | date:'dd/MM/yyyy' }}</td>
+                  <td>
+                    <code class="uuid-code">{{ item.uuid_sat || 'PENDIENTE DE TIMBRE' }}</code>
+                  </td>
+                  <td>
+                    <span class="status-badge" [ngClass]="{
+                      'status-success': item.estatus_sat === 'Timbrada',
+                      'status-pending': item.estatus_sat === 'Pendiente',
+                      'status-canceled': item.estatus_sat === 'Cancelada'
+                    }">
+                      {{ item.estatus_sat }}
+                    </span>
+                  </td>
+                  <td>
+                    <a href="#" (click)="verDetalleFactura(item.id_facturacion, $event)" class="btn-link">
+                      Ver Detalle
+                    </a>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="6" class="empty-row">No hay registros de facturación disponibles.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+  }
+</div>
