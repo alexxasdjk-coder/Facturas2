@@ -1,0 +1,109 @@
+.factura-list-container {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  width: 100%;
+
+  header {
+    margin-bottom: 1.5rem;
+    h1 { font-size: 1.4rem; color: #1a202c; margin: 0; }
+  }
+
+  /* Contenedor con scroll horizontal para la tabla en dispositivos pequeños */
+  .table-responsive, & {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    min-width: 600px;
+    box-sizing: border-box;
+
+    thead {
+      background-color: #f8fafc;
+      th {
+        padding: 0.75rem 1rem;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #4a5568;
+        border-bottom: 2px solid #e2e8f0;
+        text-align: left;
+        white-space: nowrap;
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid #edf2f7;
+        transition: background 0.2s;
+        &:hover { background-color: #f8fafc; }
+        &:last-child { border-bottom: none; }
+      }
+      td {
+        padding: 1rem;
+        color: #2d3748;
+        font-size: 0.9rem;
+        word-break: break-word;
+      }
+    }
+  }
+
+  .badge {
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+    box-sizing: border-box;
+    
+    &.pendiente { background: #fef3c7; color: #92400e; }
+    &.timbrada { background: #d1fae5; color: #065f46; }
+  }
+
+  .uuid { 
+    font-family: 'Courier New', Courier, monospace; 
+    font-size: 0.85rem; 
+    color: #4a5568; 
+  }
+
+  .status-msg {
+    padding: 2rem;
+    text-align: center;
+    color: #718096;
+    box-sizing: border-box;
+    width: 100%;
+    &.error { color: #e53e3e; }
+  }
+
+  .btn-action-view {
+    background: #3182ce;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    transition: background 0.2s;
+
+    &:hover { background: #2b6cb0; }
+  }
+}
+
+@media (max-width: 768px) {
+  .factura-list-container {
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+}

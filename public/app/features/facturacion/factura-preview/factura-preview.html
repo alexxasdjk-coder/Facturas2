@@ -1,0 +1,53 @@
+<div class="preview-container">
+  @if (previewData()) {
+    <div class="invoice-header">
+      <div class="meta-title">
+        <h2>Previsualización de Factura</h2>
+        <span class="badge-folio">{{ previewData().pedidos?.folio_pedido || previewData().folio_pedido }}</span>
+      </div>
+    </div>
+
+    <!-- Grid de tarjetas de información -->
+    <div class="invoice-grid">
+      <div class="info-card">
+        <h3>Información del Cliente</h3>
+        <p><strong>Nombre:</strong> {{ previewData().pedidos?.clientes?.personas?.nombres }} {{ previewData().pedidos?.clientes?.personas?.apellido_paterno }}</p>
+      </div>
+      <div class="info-card">
+        <h3>Datos de Facturación (CFDI)</h3>
+        <p><strong>Registro RFC:</strong> <span class="text-rfc">{{ previewData().pedidos?.clientes?.datos_fiscales?.rfc || 'No registrado' }}</span></p>
+      </div>
+    </div>
+
+    <!-- Sección de tabla -->
+    <div class="items-section">
+      <h3>Partidas y Conceptos</h3>
+      <table class="preview-table">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th class="text-center">Cant.</th>
+            <th class="text-right">Precio</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of detalles; track item.id_detalle_pedido) {
+            <tr>
+              <td>{{ item.productos?.nombre || 'Producto' }}</td>
+              <td class="text-center">{{ item.cantidad }}</td>
+              <td class="text-right">${{ (item.productos?.precio_base || 0) | number:'1.2-2' }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="3" class="empty-table">No hay productos en este pedido.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Botonera -->
+    <div class="preview-actions">
+      <button class="btn-cancel" (click)="onCancel()">Regresar</button>
+      <button class="btn-confirm" (click)="onConfirm()">Confirmar y Timbrar</button>
+    </div>
+  }
+</div>

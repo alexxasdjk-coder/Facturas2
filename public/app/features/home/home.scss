@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:host {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #f8fafc;
+  box-sizing: border-box;
+}
+
+.app-layout-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* --- SIDEBAR CORPORATIVO (Escritorio) --- */
+.sidebar {
+  background-color: #ffffff;
+  height: 100%;
+  width: 80px;
+  border-right: 1px solid #e2e8f0;
+  padding: 1.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+  flex-shrink: 0;
+
+  &:hover {
+    width: 260px;
+  }
+}
+
+.sidebar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-sizing: border-box;
+}
+
+/* Elemento base con Grid */
+.sidebar-element {
+  padding: 0.75rem;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 40px 0fr;
+  align-items: center;
+  color: #64748b;
+  cursor: pointer;
+  overflow: hidden;
+  transition: grid-template-columns 0.3s ease, background-color 0.2s, color 0.2s;
+  box-sizing: border-box;
+  width: 100%;
+
+  &:hover:not(.logo-element) {
+    background-color: #f1f5f9;
+    color: #0f172a;
+
+    .sidebar-icon {
+      fill: #007aff;
+    }
+  }
+}
+
+/* Expansión del texto interna */
+.sidebar:hover .sidebar-element {
+  grid-template-columns: 40px 1fr;
+}
+
+.sidebar-hide {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.sidebar-text, .sidebar-title, .sidebar-info {
+  white-space: nowrap;
+  padding-left: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-text {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* Iconos SVG */
+.sidebar-icon {
+  width: 24px;
+  height: 24px;
+  justify-self: center;
+  fill: #94a3b8;
+  transition: fill 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* --- SECCIÓN LOGO --- */
+.logo-element {
+  margin-bottom: 1.5rem;
+  cursor: default;
+
+  .sidebar-icon-logo {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #0f172a;
+    padding-left: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    .brand-highlight {
+      color: #007aff;
+    }
+  }
+}
+
+/* --- CLASE ACTIVA (Ruta actual de Angular) --- */
+.active-link {
+  background-color: #e0f2fe !important;
+  color: #0369a1 !important;
+
+  .sidebar-icon {
+    fill: #0284c7 !important;
+  }
+}
+
+/* --- SECCIÓN AVATAR / LOGOUT --- */
+.sidebar-element-avatar {
+  margin-top: auto;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1rem;
+  border-radius: 0;
+  box-sizing: border-box;
+
+  .avatar-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .sidebar-icon-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .sidebar-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .sidebar-info {
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+}
+
+/* --- MAIN CONTENT AREA --- */
+.main-content {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  background-color: #f8fafc;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* --- COMPORTAMIENTO MÓVIL Y RESPONSIVO --- */
+.mobile-header, .sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  :host {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-layout-container {
+    flex-direction: column;
+  }
+
+  /* Mostrar barra superior en móviles */
+  .mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    height: 60px;
+    width: 100%;
+    z-index: 110;
+    box-sizing: border-box;
+    flex-shrink: 0;
+
+    .mobile-logo {
+      height: 32px;
+    }
+
+    .menu-toggle-btn {
+      background: transparent;
+      border: none;
+      color: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .burger-icon {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  }
+
+  /* Convertir el Sidebar en un Cajón Flotante (Drawer) */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 260px !important;
+    height: 100vh;
+    box-shadow: 10px 0 25px rgba(0, 0, 0, 0.05);
+    transition: left 0.3s ease;
+    z-index: 150;
+    box-sizing: border-box;
+
+    .sidebar-element {
+      grid-template-columns: 40px 1fr !important;
+    }
+  }
+
+  /* Clase que activa la aparición del menú en móvil */
+  .sidebar.mobile-active {
+    left: 0;
+  }
+
+  /* Fondo oscuro detrás del menú móvil */
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(2px);
+    z-index: 140;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    box-sizing: border-box;
+
+    &.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  .main-content {
+    height: calc(100vh - 60px);
+  }
+}

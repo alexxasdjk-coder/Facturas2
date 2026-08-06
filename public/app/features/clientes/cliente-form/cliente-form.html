@@ -1,0 +1,136 @@
+<div class="form-container">
+  <nav class="tabs-header">
+    <button type="button" class="tab-btn" 
+            [class.active]="currentView() === 'registro'" 
+            (click)="onNavigate('registro')">Registrar</button>
+    <button type="button" class="tab-btn" 
+            [class.active]="currentView() === 'lista'" 
+            (click)="onNavigate('lista')">Lista</button>
+   <!--  <button type="button" class="tab-btn" 
+            [class.active]="currentView() === 'detalle'" 
+            (click)="onNavigate('detalle')">Detalle/Editar</button> -->
+  </nav>
+
+  @switch (currentView()) {
+    @case ('registro') {
+      <header class="form-header">
+        <h1 class="form-title">Registro de Nuevo Cliente</h1>
+        <p class="form-subtitle">Ingresa la información básica, fiscal y de localización de la entidad.</p>
+      </header>
+
+      @if (successMessage()) {
+        <div class="alert alert-success">{{ successMessage() }}</div>
+      }
+      @if (errorMessage()) {
+        <div class="alert alert-danger">{{ errorMessage() }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="reactive-form">
+        <fieldset class="form-section">
+          <legend class="section-legend">1. Información Personal</legend>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="nombres" class="form-label">Nombres *</label>
+              <input id="nombres" formControlName="nombres" class="form-input">
+              @if (form.get('nombres')?.invalid && form.get('nombres')?.touched) {
+                <span class="error-text">Campo requerido</span>
+              }
+            </div>
+            <div class="form-group">
+              <label for="apellido_paterno" class="form-label">Apellido Paterno *</label>
+              <input id="apellido_paterno" formControlName="apellido_paterno" class="form-input">
+              @if (form.get('apellido_paterno')?.invalid && form.get('apellido_paterno')?.touched) {
+                <span class="error-text">Campo requerido</span>
+              }
+            </div>
+            <div class="form-group">
+              <label for="apellido_materno" class="form-label">Apellido Materno</label>
+              <input id="apellido_materno" formControlName="apellido_materno" class="form-input">
+            </div>
+          </div>
+          <div class="form-grid-3 mt-4">
+            <div class="form-group">
+              <label for="correo" class="form-label">Correo *</label>
+              <input id="correo" type="email" formControlName="correo" class="form-input">
+              @if (form.get('correo')?.invalid && form.get('correo')?.touched) {
+                <span class="error-text">Correo inválido o requerido</span>
+              }
+            </div>
+            <div class="form-group">
+              <label for="curp" class="form-label">CURP *</label>
+              <input id="curp" formControlName="curp" class="form-input uppercase">
+              @if (form.get('curp')?.invalid && form.get('curp')?.touched) {
+                <span class="error-text">Campo requerido</span>
+              }
+            </div>
+            <div class="form-group">
+              <label for="fecha_nacimiento" class="form-label">Fecha de Nacimiento *</label>
+              <input id="fecha_nacimiento" type="date" formControlName="fecha_nacimiento" class="form-input">
+              @if (form.get('fecha_nacimiento')?.invalid && form.get('fecha_nacimiento')?.touched) {
+                <span class="error-text">Campo requerido</span>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend class="section-legend">2. Configuración Fiscal</legend>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="rfc" class="form-label">RFC *</label>
+              <input id="rfc" formControlName="rfc" class="form-input uppercase">
+              @if (form.get('rfc')?.invalid && form.get('rfc')?.touched) {
+                <span class="error-text">Campo requerido</span>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend class="section-legend">3. Domicilio Fiscal</legend>
+          <div class="form-grid-3">
+            <div class="form-group grid-span-2">
+              <label for="calle" class="form-label">Calle y Número *</label>
+              <input id="calle" formControlName="calle" class="form-input">
+              @if (form.get('calle')?.invalid && form.get('calle')?.touched) {
+                <span class="error-text">Campo requerido</span>
+              }
+            </div>
+            <div class="form-group">
+              <label for="codigo_postal" class="form-label">C.P. *</label>
+              <input id="codigo_postal" formControlName="codigo_postal" class="form-input">
+              @if (form.get('codigo_postal')?.invalid && form.get('codigo_postal')?.touched) {
+                <span class="error-text">Campo requerido</span>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <footer class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="form.reset()">Limpiar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="form.invalid || isSubmitting()">
+            {{ isSubmitting() ? 'Procesando...' : 'Registrar Cliente' }}
+          </button>
+        </footer>
+      </form>
+    }
+
+    @case ('lista') {
+      <app-cliente-list (selectCliente)="onNavigateToDetail($event)" />
+    }
+
+    @case ('detalle') {
+      <app-cliente-detail [clienteId]="selectedClientId()!" (backToPage)="onNavigate($event)" />
+    }
+  }
+</div>
+
+
+
+
+
+
+
+
+
+

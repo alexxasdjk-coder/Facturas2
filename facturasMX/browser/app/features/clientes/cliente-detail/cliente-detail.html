@@ -1,0 +1,31 @@
+<div class="detail-container">
+  <button type="button" class="btn-back" (click)="goBack()">← Volver a la lista</button>
+  
+  <h2 class="title">Detalle del Cliente</h2>
+
+  @if (isLoading()) {
+    <p>Cargando información...</p>
+  } @else if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  } @else if (cliente()) {
+    <div class="detail-grid">
+      <section class="info-card">
+        <h3>Información Personal</h3>
+        <p><strong>Nombre:</strong> {{ cliente().personas?.nombres }} {{ cliente().personas?.apellido_paterno }} {{ cliente().personas?.apellido_materno }}</p>
+        <p><strong>Correo:</strong> {{ cliente().personas?.correo }}</p>
+        <p><strong>CURP:</strong> {{ cliente().personas?.curp || 'No registrado' }}</p>
+      </section>
+
+      <section class="info-card">
+        <h3>Datos Fiscales</h3>
+        <p><strong>RFC:</strong> {{ cliente().datos_fiscales?.rfc || 'No registrado' }}</p>
+      </section>
+
+      <section class="info-card">
+        <h3>Domicilio</h3>
+        <p><strong>Calle:</strong> {{ cliente().detalles_personales?.calle || 'No registrado' }}</p>
+        <p><strong>C.P.:</strong> {{ cliente().detalles_personales?.codigo_postal || 'No registrado' }}</p>
+      </section>
+    </div>
+  }
+</div>

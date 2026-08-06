@@ -1,0 +1,67 @@
+<div class="app-layout-container">
+  
+  <!-- Header móvil -->
+  <header class="mobile-header">
+    <img src="../favicon.jpeg" class="mobile-logo" alt="Logo">
+    <button class="menu-toggle-btn" (click)="toggleMenu()">
+      <svg viewBox="0 0 24 24" class="burger-icon">
+        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Backdrop -->
+  <div class="sidebar-backdrop" [class.active]="isMenuOpen()" (click)="toggleMenu()"></div>
+  
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.mobile-active]="isMenuOpen()">
+    <ul class="sidebar-list">
+      
+      <li class="sidebar-element logo-element">
+        <img src="../LogoTexto.jpeg" class="sidebar-icon sidebar-icon-logo" alt="Logo">
+        <div class="sidebar-hide">
+          <span class="brand-text">facturas<span class="brand-highlight">MX</span></span>
+        </div>
+      </li>
+
+      <!-- Links de navegación -->
+      
+      <!-- Dashboard -->
+      <li class="sidebar-element" routerLink="/dashboard" routerLinkActive="active-link" (click)="closeMenu()">
+        <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="M4 13h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1zm0 8h6a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1zm10 0h6a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1zm0-12h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1z"/></svg>
+        <div class="sidebar-hide"><p class="sidebar-text">Dashboard</p></div>
+      </li>
+
+      <!-- Clientes -->
+      <li class="sidebar-element" routerLink="/clientes" routerLinkActive="active-link" (click)="closeMenu()">
+        <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V5c0-1.103-.897-2-2-2zm-7 14H7v-2h5v2zm5-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        <div class="sidebar-hide"><p class="sidebar-text">Clientes</p></div>
+      </li>
+
+      <!-- Facturación -->
+      <li class="sidebar-element" routerLink="/facturacion" routerLinkActive="active-link" (click)="closeMenu()">
+        <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="M19 4h-3V2h-2v2h-4V2H8v2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+        <div class="sidebar-hide"><p class="sidebar-text">Facturación</p></div>
+      </li>
+
+      <!-- Pedidos -->
+      <li class="sidebar-element" routerLink="/pedidos" routerLinkActive="active-link" (click)="closeMenu()">
+        <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <div class="sidebar-hide"><p class="sidebar-text">Pedidos</p></div>
+      </li>
+      
+      <li class="sidebar-element sidebar-element-avatar" (click)="logout()">
+  <div class="avatar-wrapper">
+  </div>
+  <div class="sidebar-hide">
+    <h3 class="sidebar-title">Cerrar Sesión</h3>
+  </div>
+</li>
+    </ul>
+  </aside>
+
+  <!-- Contenido dinámico -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

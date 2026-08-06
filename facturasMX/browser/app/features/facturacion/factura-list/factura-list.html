@@ -1,0 +1,58 @@
+<div class="factura-list-container">
+  <header>
+    <h1>Listado de Facturaciones</h1>
+  </header>
+
+  @if (loading()) {
+    <div class="status-msg">Cargando facturas...</div>
+  }
+  
+  @if (error()) {
+    <div class="status-msg error">{{ error() }}</div>
+  }
+
+  @if (!loading() && facturas().length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Folio Pedido</th>
+          <th>Fecha</th>  
+          <th>Estatus SAT</th>
+          <th>UUID</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Corregido: 'track f.id_facturacion' -->
+        @for (f of facturas(); track f.id_facturacion) {
+          <tr>
+            <td>{{ f.pedidos?.folio_pedido || 'N/A' }}</td>
+            
+            <td>{{ f.fecha_timbrado ? (f.fecha_timbrado | date:'dd/MM/yyyy') : 'Pendiente' }}</td>
+            
+            <td>
+              <span [class]="'badge ' + (f.estatus_sat ? f.estatus_sat.toLowerCase() : 'pendiente')">
+                {{ f.estatus_sat }}
+              </span>
+            </td>
+            
+            <td class="uuid">{{ f.uuid_sat || 'Sin timbrar' }}</td>
+
+            <td>
+              <!-- Corregido: 'verDetalles(f.id_facturacion)' -->
+              <button class="btn-action-view" (click)="verDetalles(f.id_facturacion)">
+                🔎 Ver Detalle
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  @if (!loading() && facturas().length === 0) {
+    <div class="status-msg">
+      No hay facturas registradas.
+    </div>
+  }
+</div>

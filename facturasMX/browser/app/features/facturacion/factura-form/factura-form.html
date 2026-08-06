@@ -1,0 +1,79 @@
+<div class="form-container">
+  <!-- Navegación por pestañas moderna tipo píldora -->
+  <nav class="tabs-header">
+    <button type="button" class="tab-btn" 
+            [class.active]="currentView() === 'registro'" 
+            (click)="onNavigate('registro')">
+      <span class="tab-icon"></span> Registrar Factura
+    </button>
+    <button type="button" class="tab-btn" 
+            [class.active]="currentView() === 'lista'" 
+            (click)="onNavigate('lista')">
+      <span class="tab-icon"></span> Listado General
+    </button>
+  </nav>
+
+  <!-- Contenedor Dinámico con Switch de Angular -->
+  @switch (currentView()) {
+    @case ('registro') {
+      <div class="card-section">
+        <div class="section-header">
+          <h2>Emisión de Nueva Factura</h2>
+          <p>Seleccione un pedido pendiente y asigne el esquema fiscal correspondiente.</p>
+        </div>
+
+        <form [formGroup]="facturaForm" (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label for="id_pedido">Pedido Pendiente:</label>
+            <div class="select-wrapper">
+              <select id="id_pedido" formControlName="id_pedido">
+                <option value="">Seleccione un pedido disponible</option>
+                <option *ngFor="let p of pedidosPendientes" [value]="p.id_pedido">
+                  Folio: {{ p.folio_pedido }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="id_tipo_facturacion">Tipo de Facturación:</label>
+            <div class="select-wrapper">
+              <select id="id_tipo_facturacion" formControlName="id_tipo_facturacion">
+                <option value="">Seleccione un tipo de esquema</option>
+                <option *ngFor="let t of tiposFacturacion" [value]="t.id_tipo_facturacion">
+                  {{ t.descripcion }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" [disabled]="facturaForm.invalid || loading" class="btn-primary">
+              @if (loading) {
+                <div class="spinner"></div>
+                <span>Procesando...</span>
+              } @else {
+                <span>Generar Factura</span>
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    }
+
+    @case ('lista') {
+      <div class="card-section animate-fade">
+        <app-factura-list (selectFactura)="onNavigateToDetail($event)" />
+      </div>
+    }
+
+    @case ('detalle') {
+      <div class="card-section animate-fade">
+        <app-factura-preview  
+          [previewData]="facturaDataParaPreview()" 
+          [facturaId]="selectedFacturaId()!" 
+          (backToPage)="onNavigate('lista')" />
+      </div>
+    }
+  }
+</div>

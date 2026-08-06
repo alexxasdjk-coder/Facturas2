@@ -1,0 +1,194 @@
+.list-container {
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #edf2f7;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  h2 { font-size: 1.4rem; color: #1a202c; margin: 0; word-break: break-word; }
+  p { font-size: 0.85rem; color: #718096; margin: 0.25rem 0 0 0; word-break: break-word; }
+}
+
+.btn-refresh {
+  background: #ffffff;
+  border: 1px solid #cbd5e0;
+  color: #4a5568;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover:not(:disabled) { background: #f7fafc; border-color: #a0aec0; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.custom-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+
+  thead {
+    background-color: #f8fafc;
+    border-bottom: 2px solid #e2e8f0;
+    
+    th { padding: 0.75rem 1rem; font-weight: 600; color: #475569; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid #edf2f7;
+      transition: background-color 0.2s ease;
+      
+      &:hover { background-color: #f8fafc; }
+      &:last-child { border-bottom: none; }
+    }
+
+    td { padding: 1rem; color: #2d3748; vertical-align: middle; word-break: break-word; }
+  }
+}
+
+.font-bold { font-weight: 600; }
+.font-muted { color: #94a3b8; }
+.text-center { text-align: center; }
+.text-error { color: #e53e3e; font-style: italic; }
+
+.badge-folio {
+  background-color: #ebf8ff;
+  color: #2b6cb0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+.btn-action-view {
+  background-color: #ffffff;
+  color: #3182ce;
+  border: 1px solid #e2e8f0;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover { background-color: #3182ce; color: #ffffff; border-color: #3182ce; }
+}
+
+.empty-row {
+  text-align: center;
+  padding: 3rem !important;
+  color: #718096;
+  font-style: italic;
+  box-sizing: border-box;
+}
+
+.table-footer {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: 100%;
+  p { font-size: 0.85rem; color: #718096; margin: 0; }
+}
+
+.error-banner {
+  background-color: #fff5f5;
+  color: #c53030;
+  border: 1px solid #fed7d7;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  width: 100%;
+  p { margin: 0; }
+}
+
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: #718096;
+  gap: 1rem;
+  box-sizing: border-box;
+  width: 100%;
+
+  .spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #e2e8f0;
+    border-top-color: #3182ce;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@media (max-width: 768px) {
+  .list-container {
+    padding: 1rem;
+    margin: 1rem;
+    max-width: 100%;
+  }
+
+  .list-header {
+    flex-direction: column;
+    align-items: stretch;
+
+    .btn-refresh {
+      width: 100%;
+    }
+  }
+
+  .table-footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
